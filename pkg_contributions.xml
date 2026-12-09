@@ -9,7 +9,7 @@
     <version>1.0.0</version>
     <changelogurl>https://raw.githubusercontent.com/brianteeman/com_contributions/main/changelog.xml</changelogurl>
     <updateservers>
-        <server type="collection" name="Joomla Contributions Updates">https://github.com/brianteeman/com_contributions/releases/latest/download/collection.xml</server>
+        <server type="extension" name="Joomla Contributions Updates">https://raw.githubusercontent.com/brianteeman/com_contributions/main/update.xml</server>
     </updateservers>
     <description>Installs the Joomla Contributions component and scheduled task plugin.</description>
     <blockChildUninstall>true</blockChildUninstall>

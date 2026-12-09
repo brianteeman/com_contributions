@@ -66,9 +66,9 @@ If there are no open pull requests, the page displays an appropriate message. Th
 
 Install the all-in-one `pkg_contributions.zip` package through **System → Install → Extensions**. It installs the component and scheduled task plugin together.
 
-The GitHub Actions release workflow builds the component and plugin archives, bundles them into the package, verifies the archives and publishes the package and individual extension archives as GitHub release assets. It also generates the Joomla collection update feed and the individual update definitions for the component and plugin.
+The GitHub Actions release workflow builds the component and plugin archives, bundles them into the package, verifies the archives and publishes only `pkg_contributions.zip` as a GitHub release asset. GitHub also provides its standard source-code archives.
 
-Joomla can use the collection feed to discover updates to the component and task plugin through **System → Update → Extensions**. The feed and update definitions are published with each GitHub release.
+The package manifest registers the repository's [update.xml](https://github.com/brianteeman/com_contributions/blob/main/update.xml) as the Joomla extension update server. Joomla can discover and install package updates through **System → Update → Extensions**, using the latest release's `pkg_contributions.zip`. The component and task plugin archives remain bundled inside the package rather than being published separately.
 
 To create a release, push a version tag in the format `v1.0.0`. The workflow can also be run manually against an existing tag.
 

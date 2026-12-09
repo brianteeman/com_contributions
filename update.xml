@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<updates>
+    <update>
+        <name>Joomla Contributions Package</name>
+        <description>Joomla Contributions component and scheduled task plugin.</description>
+        <element>pkg_contributions</element>
+        <type>package</type>
+        <version>1.0.0</version>
+        <downloads>
+            <downloadurl type="upgrade" format="zip">https://github.com/brianteeman/com_contributions/releases/latest/download/pkg_contributions.zip</downloadurl>
+        </downloads>
+        <tags>Stable</tags>
+        <maintainer>Brian Teeman</maintainer>
+        <maintainerurl>https://brian.teeman.net</maintainerurl>
+        <targetplatform name="joomla" version="6.[0-9]+"/>
+    </update>
+</updates>

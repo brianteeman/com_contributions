@@ -58,68 +58,6 @@ jobs:
           cd build/package
           zip -qr ../../pkg_contributions.zip .
 
-      - name: Generate Joomla update server files
-        env:
-          VERSION: ${{ steps.release.outputs.version }}
-        run: |
-          mkdir -p build/updates
-
-          cat > build/updates/collection.xml <<EOF
-          <?xml version="1.0" encoding="UTF-8"?>
-          <extensionset name="Joomla Contributions" description="Joomla Contributions component and task plugin updates">
-              <extension name="Joomla Contributions" element="com_contributions" type="component" version="$VERSION" detailsurl="https://github.com/brianteeman/com_contributions/releases/latest/download/com_contributions-update.xml" />
-              <extension name="Joomla Contributions Task" element="contributions" type="plugin" folder="task" version="$VERSION" detailsurl="https://github.com/brianteeman/com_contributions/releases/latest/download/plg_task_contributions-update.xml" />
-          </extensionset>
-          EOF
-
-          cat > build/updates/com_contributions-update.xml <<EOF
-          <?xml version="1.0" encoding="UTF-8"?>
-          <updates>
-              <update>
-                  <name>Joomla Contributions</name>
-                  <description>Joomla Contributions component</description>
-                  <element>com_contributions</element>
-                  <type>component</type>
-                  <version>$VERSION</version>
-                  <client>administrator</client>
-                  <downloads>
-                      <downloadurl type="full" format="zip">https://github.com/brianteeman/com_contributions/releases/latest/download/com_contributions.zip</downloadurl>
-                  </downloads>
-                  <changelogurl>https://raw.githubusercontent.com/brianteeman/com_contributions/main/changelog.xml</changelogurl>
-              </update>
-          </updates>
-          EOF
-
-          cat > build/updates/plg_task_contributions-update.xml <<EOF
-          <?xml version="1.0" encoding="UTF-8"?>
-          <updates>
-              <update>
-                  <name>Joomla Contributions Task</name>
-                  <description>Joomla Contributions scheduled task plugin</description>
-                  <element>contributions</element>
-                  <type>plugin</type>
-                  <folder>task</folder>
-                  <version>$VERSION</version>
-                  <client>administrator</client>
-                  <downloads>
-                      <downloadurl type="full" format="zip">https://github.com/brianteeman/com_contributions/releases/latest/download/plg_task_contributions.zip</downloadurl>
-                  </downloads>
-                  <changelogurl>https://raw.githubusercontent.com/brianteeman/com_contributions/main/changelog.xml</changelogurl>
-              </update>
-          </updates>
-          EOF
-
-          python - <<'PY'
-          import xml.etree.ElementTree as ET
-
-          for path in (
-              "build/updates/collection.xml",
-              "build/updates/com_contributions-update.xml",
-              "build/updates/plg_task_contributions-update.xml",
-          ):
-              ET.parse(path)
-          PY
-
       - name: Verify package contents
         run: |
           unzip -l pkg_contributions.zip
@@ -139,11 +77,5 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ steps.release.outputs.tag }}
-          files: |
-            pkg_contributions.zip
-            com_contributions.zip
-            plg_task_contributions.zip
-            build/updates/collection.xml
-            build/updates/com_contributions-update.xml
-            build/updates/plg_task_contributions-update.xml
+          files: pkg_contributions.zip
           fail_on_unmatched_files: true
