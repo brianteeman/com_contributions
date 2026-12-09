@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension type="component" method="upgrade">
+    <name>COM_CONTRIBUTIONS</name>
+    <creationDate>December 2026</creationDate>
+    <author>Brian Teeman</author>
+    <copyright>(C) 2026 Brian Teeman</copyright>
+    <license>GNU General Public License version 2 or later</license>
+    <version>1.0.0</version>
+    <changelogurl>https://raw.githubusercontent.com/brianteeman/com_contributions/main/changelog.xml</changelogurl>
+    <description>COM_CONTRIBUTIONS_XML_DESCRIPTION</description>
+    <namespace path="src">Joomla\Component\Contributions</namespace>
+    <install>
+        <sql>
+            <file driver="mysql" charset="utf8">sql/install.mysql.utf8.sql</file>
+        </sql>
+    </install>
+    <uninstall>
+        <sql>
+            <file driver="mysql" charset="utf8">sql/uninstall.mysql.utf8.sql</file>
+        </sql>
+    </uninstall>
+    <files folder="site">
+        <folder>src</folder>
+        <folder>tmpl</folder>
+    </files>
+    <languages folder="site/language">
+        <language tag="en-GB">en-GB/com_contributions.ini</language>
+    </languages>
+    <administration>
+        <menu>COM_CONTRIBUTIONS</menu>
+        <update>
+            <schemas>
+                <schemapath type="mysql">sql/updates/mysql</schemapath>
+            </schemas>
+        </update>
+        <files folder="admin">
+            <filename>config.xml</filename>
+            <folder>services</folder>
+            <folder>sql</folder>
+            <folder>src</folder>
+            <folder>tmpl</folder>
+        </files>
+        <languages folder="admin/language">
+            <language tag="en-GB">en-GB/com_contributions.ini</language>
+            <language tag="en-GB">en-GB/com_contributions.sys.ini</language>
+        </languages>
+    </administration>
+    <media destination="com_contributions" folder="media">
+        <filename>joomla.asset.json</filename>
+        <folder>css</folder>
+        <folder>js</folder>
+    </media>
+    <config>config.xml</config>
+</extension>

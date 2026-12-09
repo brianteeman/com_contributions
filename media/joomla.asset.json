@@ -1,0 +1,22 @@
+{
+    "$schema": "https://developer.joomla.org/schemas/json-schema/web_assets.json",
+    "name": "com_contributions",
+    "version": "0.2.0",
+    "description": "Styles and scripts for the Joomla contributions component.",
+    "license": "GPL-2.0-or-later",
+    "assets": [
+        {
+            "name": "com_contributions.admin",
+            "type": "script",
+            "uri": "com_contributions/admin.js",
+            "attributes": {
+                "defer": true
+            }
+        },
+        {
+            "name": "com_contributions.site",
+            "type": "style",
+            "uri": "com_contributions/site.css"
+        }
+    ]
+}

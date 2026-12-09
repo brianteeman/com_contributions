@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<extension type="plugin" group="task" method="upgrade">
+    <name>plg_task_contributions</name>
+    <author>Brian Teeman</author>
+    <creationDate>December 2026</creationDate>
+    <copyright>(C) 2026 Brian Teeman</copyright>
+    <license>GNU General Public License version 2 or later</license>
+    <version>1.0.0</version>
+    <changelogurl>https://raw.githubusercontent.com/brianteeman/com_contributions/main/changelog.xml</changelogurl>
+    <description>PLG_TASK_CONTRIBUTIONS_XML_DESCRIPTION</description>
+    <namespace path="src">Joomla\Plugin\Task\Contributions</namespace>
+    <files>
+        <folder plugin="contributions">services</folder>
+        <folder>forms</folder>
+        <folder>src</folder>
+    </files>
+    <languages>
+        <language tag="en-GB">language/en-GB/plg_task_contributions.ini</language>
+        <language tag="en-GB">language/en-GB/plg_task_contributions.sys.ini</language>
+    </languages>
+</extension>

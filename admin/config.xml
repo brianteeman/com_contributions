@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<config>
+    <fields name="params">
+        <fieldset name="basic" label="COM_CONTRIBUTIONS_FIELDSET_GITHUB">
+            <field
+                name="github_username"
+                type="text"
+                label="COM_CONTRIBUTIONS_FIELD_GITHUB_USERNAME_LABEL"
+                description="COM_CONTRIBUTIONS_FIELD_GITHUB_USERNAME_DESC"
+                default="brianteeman"
+                required="true"
+                filter="cmd"
+            />
+            <field
+                name="github_repository"
+                type="text"
+                label="COM_CONTRIBUTIONS_FIELD_GITHUB_REPOSITORY_LABEL"
+                description="COM_CONTRIBUTIONS_FIELD_GITHUB_REPOSITORY_DESC"
+                default="joomla/joomla-cms"
+                required="true"
+                filter="raw"
+            />
+            <field
+                name="github_token"
+                type="password"
+                label="COM_CONTRIBUTIONS_FIELD_GITHUB_TOKEN_LABEL"
+                description="COM_CONTRIBUTIONS_FIELD_GITHUB_TOKEN_DESC"
+                filter="raw"
+                autocomplete="new-password"
+            />
+        </fieldset>
+    </fields>
+</config>

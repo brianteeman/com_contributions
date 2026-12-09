@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<changelogs>
+    <changelog>
+        <element>com_contributions</element>
+        <type>component</type>
+        <version>1.0.0</version>
+        <addition>
+            <item>Display open pull requests and contribution statistics from a configurable GitHub repository.</item>
+            <item>Synchronise pull requests manually or with a scheduled task.</item>
+            <item>Configure the GitHub username, repository and access token in component options.</item>
+        </addition>
+    </changelog>
+    <changelog>
+        <element>contributions</element>
+        <type>plugin</type>
+        <version>1.0.0</version>
+        <addition>
+            <item>Adds a scheduled task to synchronise open pull requests and contribution statistics.</item>
+        </addition>
+    </changelog>
+    <changelog>
+        <element>contributions</element>
+        <type>package</type>
+        <version>1.0.0</version>
+        <addition>
+            <item>Installs the Joomla Contributions component and scheduled task plugin together.</item>
+        </addition>
+    </changelog>
+</changelogs>

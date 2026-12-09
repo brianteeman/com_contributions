@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<extension type="package" version="6.0" method="upgrade">
+    <name>Joomla Contributions Package</name>
+    <packagename>contributions</packagename>
+    <creationDate>December 2026</creationDate>
+    <author>Brian Teeman</author>
+    <copyright>(C) 2026 Brian Teeman</copyright>
+    <license>GNU General Public License version 2 or later</license>
+    <version>1.0.0</version>
+    <changelogurl>https://raw.githubusercontent.com/brianteeman/com_contributions/main/changelog.xml</changelogurl>
+    <updateservers>
+        <server type="collection" name="Joomla Contributions Updates">https://github.com/brianteeman/com_contributions/releases/latest/download/collection.xml</server>
+    </updateservers>
+    <description>Installs the Joomla Contributions component and scheduled task plugin.</description>
+    <blockChildUninstall>true</blockChildUninstall>
+    <files folder="constituents">
+        <file type="component" id="com_contributions">com_contributions.zip</file>
+        <file type="plugin" id="contributions" group="task">plg_task_contributions.zip</file>
+    </files>
+</extension>
